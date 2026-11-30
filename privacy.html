@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<title>개인정보처리방침 · 도화 연애사주</title>
+<meta name="description" content="도화 연애사주(쁘띠채리)가 이용자의 정보를 어떤 항목으로, 어떤 목적으로, 얼마 동안 처리하고 파기하는지 안내합니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@400;600;900&display=swap">
+<style>
+:root {
+  --bg: #F3F1EC;
+  --surface: #FBFAF7;
+  --surface2: #ECE8E0;
+  --ink: #161514;
+  --ink2: #5C5852;
+  --line: #D9D4CA;
+  --rule: #161514;
+  --accent: #B8322A;
+  --accent-ink: #8A231D;
+  --accent-soft: #F6E6E3;
+  --on-accent: #FFFFFF;
+  --e2: #9A7124;
+  --f-display: 'Noto Serif KR', 'Batang', serif;
+  --f-body: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141312; --surface: #1D1B19; --surface2: #282521; --ink: #F1EEE7; --ink2: #B3ADA3;
+    --line: #3A3631; --rule: #F1EEE7; --accent: #E2675E; --accent-ink: #F08C84; --accent-soft: #3A201D; --on-accent: #161514;
+    --e2: #D2A24A;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.65; padding: 0 0 56px; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3, p, ul, ol { margin: 0; }
+a { color: var(--accent); }
+
+/* 상단 바 */
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; border-bottom: 1.5px solid var(--rule); }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+.seal { width: 36px; height: 36px; background: var(--accent); color: var(--on-accent); font-family: var(--f-display); font-weight: 900; font-size: 21px; display: flex; align-items: center; justify-content: center; border-radius: 3px; flex: none; }
+.brand b { display: block; font-family: var(--f-display); font-weight: 900; font-size: 20px; letter-spacing: 2px; line-height: 1.15; }
+.brand small { display: block; font-size: 10px; color: var(--ink2); letter-spacing: 2px; }
+.topbar .back { font-size: 12px; color: var(--ink2); text-decoration: none; letter-spacing: 1px; white-space: nowrap; }
+.topbar .back:hover { color: var(--ink); }
+
+/* 표제 */
+.head { display: flex; flex-direction: column; gap: 10px; padding: 22px 0 4px; }
+.tag { font-weight: 700; color: var(--accent); font-size: 12px; letter-spacing: 1.5px; }
+h1 { font-family: var(--f-display); font-weight: 900; letter-spacing: -0.02em; font-size: clamp(26px, 6.6vw, 34px); line-height: 1.4; text-wrap: balance; }
+.lead { color: var(--ink2); font-size: 14px; line-height: 1.7; }
+.meta { font-size: 12px; color: var(--ink2); letter-spacing: 0.5px; padding-top: 10px; border-top: 1px solid var(--line); }
+
+/* 목차 */
+.toc { border: 1px solid var(--rule); display: flex; flex-direction: column; }
+.toc a { display: block; padding: 11px 12px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; font-family: var(--f-display); font-weight: 600; }
+.toc a:last-child { border-bottom: 0; }
+.toc a::before { content: "— "; color: var(--accent); }
+.toc a:hover { background: var(--surface2); }
+
+/* 카드 */
+.card { background: var(--surface); border: 1px solid var(--rule); padding: 22px 20px; display: flex; flex-direction: column; gap: 16px; }
+.card > h2 { font-family: var(--f-display); font-weight: 900; font-size: 19px; letter-spacing: -0.01em; line-height: 1.45; padding-bottom: 4px; }
+.art { display: flex; flex-direction: column; gap: 7px; }
+.art + .art { padding-top: 16px; border-top: 1px solid var(--line); }
+.art h3 { font-family: var(--f-display); font-weight: 900; font-size: 15px; line-height: 1.5; color: var(--accent-ink); }
+.art p, .art li { font-size: 14px; line-height: 1.85; color: var(--ink); }
+.art ul, .art ol { padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.art ol { list-style: decimal; }
+.art li::marker { color: var(--accent); font-weight: 700; }
+.art .sub { color: var(--ink2); font-size: 13px; }
+b { font-weight: 700; }
+
+/* 수집 항목 표 */
+.items { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.items > div { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 10px; padding: 9px 2px; border-bottom: 1px solid var(--line); align-items: baseline; }
+.items > div:last-child { border-bottom: 0; }
+.items span { font-size: 12px; color: var(--ink2); letter-spacing: 0.5px; }
+.items b { font-family: var(--f-display); font-size: 14px; line-height: 1.65; }
+.items .wide { grid-template-columns: minmax(0, 1fr); }
+.items .wide b { font-size: 13.5px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; background: var(--surface2); border: 1px solid var(--line); padding: 1px 5px; }
+
+/* 표 안내 박스 */
+.box { background: var(--surface2); border: 1px solid var(--line); padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.box h4 { margin: 0; font-family: var(--f-display); font-size: 14px; font-weight: 900; color: var(--accent-ink); letter-spacing: 0.5px; }
+.box p { font-size: 13px; line-height: 1.8; }
+.warn { background: var(--surface2); border: 1px solid var(--line); padding: 12px; font-size: 13px; line-height: 1.75; }
+.warn::before { content: "注 "; font-family: var(--f-display); font-weight: 900; color: var(--e2); }
+
+/* 사업자 정보 · 푸터 */
+.biz { display: grid; gap: 4px; font-size: 13px; line-height: 1.8; }
+.biz span { color: var(--ink2); display: inline-block; min-width: 92px; }
+.foot { border-top: 1.5px solid var(--rule); padding-top: 18px; font-size: 12px; color: var(--ink2); line-height: 1.7; }
+.legal { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.legal a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.legal a:hover { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="topbar">
+    <a class="brand" href="./">
+      <span class="seal">桃</span>
+      <span><b>도화 연애사주</b><small>PEACH SAJU</small></span>
+    </a>
+    <a class="back" href="./">← 처음으로</a>
+  </header>
+
+  <section class="head">
+    <p class="tag">개인정보</p>
+    <h1>개인정보처리방침</h1>
+    <p class="lead">도화 연애사주가 어떤 정보를, 어떤 목적으로, 얼마 동안 처리하고 어떻게 파기하는지 안내합니다. 무료 화면 계산은 이용자의 기기 안에서만 이루어집니다.</p>
+    <p class="meta">시행일 2026년 12월 1일 · 상호 쁘띠채리 · 대표 강민채</p>
+  </section>
+
+  <nav class="toc" aria-label="방침 목차">
+    <a href="#p1">1. 총칙</a>
+    <a href="#p2">2. 수집하는 개인정보 항목</a>
+    <a href="#p3">3. 처리 목적</a>
+    <a href="#p4">4. 보유 기간과 파기</a>
+    <a href="#p5">5. 제3자 제공과 처리 위탁</a>
+    <a href="#p6">6. 이용자의 권리</a>
+    <a href="#p7">7. 쿠키와 로컬 저장소</a>
+    <a href="#p8">8. 안전성 확보 조치</a>
+    <a href="#p9">9. 보호책임자와 권익침해 구제</a>
+    <a href="#p10">10. 고지의 의무</a>
+  </nav>
+
+  <section class="card" id="p1">
+    <h2>1. 총칙</h2>
+    <div class="art">
+      <p>쁘띠채리(이하 “회사”)는 도화 연애사주 웹사이트(https://minchaerry.github.io/peach-saju/, 이하 “사이트”)를 운영하면서 이용자의 개인정보를 소중하게 다루며, 「개인정보 보호법」 등 관련 법령을 준수합니다.</p>
+      <p>이 방침은 회사가 이용자의 개인정보를 어떤 항목으로, 어떤 목적으로, 얼마 동안 처리하는지와 이용자가 자신의 정보에 관하여 행사할 수 있는 권리를 안내합니다.</p>
+      <p>이용자가 유료 리포트를 신청하는 과정에서 이 방침의 내용을 확인하고 동의하게 됩니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="p2">
+    <h2>2. 수집하는 개인정보 항목과 수집 방법</h2>
+
+    <div class="art">
+      <h3>무료 서비스 — 회사가 수집하지 않습니다</h3>
+      <p>무료 사주 풀이는 이용자가 입력한 생년월일, 태어난 시간, 성별, 고민 유형, 상대방의 생년월일시를 이용자의 브라우저에서 직접 계산하여 화면에 보여 줍니다. 이 값은 <b>이용자의 기기(브라우저 localStorage)에만 저장</b>되고 회사의 서버로 전송되지 않으며, 회사는 이를 수집하거나 보관하지 않습니다.</p>
+    </div>
+
+    <div class="art">
+      <h3>유료 리포트 신청 — 필요한 최소 항목만 수집합니다</h3>
+      <div class="items">
+        <div><span>필수</span><b>신청자 이름 또는 닉네임, 리포트를 받을 이메일 주소</b></div>
+        <div><span>필수</span><b>사주 풀이에 필요한 생년월일, 태어난 시간(모르는 경우 제외), 성별</b></div>
+        <div><span>필수</span><b>지금의 고민 유형과 리포트에 담을 질문 내용</b></div>
+        <div><span>선택</span><b>상대방의 생년월일시(궁합을 함께 요청한 경우)</b></div>
+        <div><span>결제 시</span><b>결제 수단, 승인 번호 등 결제 기록. 카드번호 전체 등 결제 민감정보는 결제 대행사(PG)가 처리하며 회사는 보관하지 않습니다.</b></div>
+        <div><span>문의·환불 시</span><b>문의 내용, 환불 처리를 위한 결제일과 계좌 정보(계좌이체로 환불하는 경우)</b></div>
+      </div>
+      <p class="sub">수집 방법: 사이트의 신청 화면에서 이용자가 직접 입력, 결제 대행사를 통한 결제 승인 결과, 고객센터 이메일을 통한 문의.</p>
+    </div>
+
+    <div class="art">
+      <h3>자동으로 생성되는 정보</h3>
+      <p>회사는 별도의 웹 서버를 운영하지 않고 사이트를 GitHub Pages로 호스팅하고 있습니다. 이에 따라 사이트 접속 시 접속 기록(IP 주소, 브라우저 정보 등)이 GitHub에서 처리될 수 있으며, 이는 GitHub의 개인정보처리방침을 따릅니다. 회사는 이 기록을 직접 수집하거나 이용하지 않습니다.</p>
+      <p>회사는 방문자 분석 도구나 광고 도구를 사용하지 않습니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="p3">
+    <h2>3. 개인정보의 처리 목적</h2>
+    <div class="art">
+      <ol>
+        <li>유료 리포트의 제작과 신청한 이메일 주소로의 발송</li>
+        <li>신청 내용의 확인, 문의 응대, 리포트의 수정·재발송</li>
+        <li>대금 결제 확인과 청약철회·환불 처리, 분쟁 대응</li>
+        <li>관련 법령에 따른 의무 이행과 기록 보존</li>
+      </ol>
+      <p>회사는 위 목적 이외의 용도로 개인정보를 이용하지 않으며, 목적이 변경되는 경우 관련 법령에 따라 필요한 조치를 하고 이용자에게 알립니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="p4">
+    <h2>4. 개인정보의 보유 기간과 파기</h2>
+    <div class="art">
+      <h3>보유 기간</h3>
+      <ol>
+        <li>유료 리포트 신청 정보(이름, 이메일, 생년월일시, 고민·질문 내용)는 <b>리포트 발송을 완료한 날부터 3개월</b> 동안 보관한 뒤 파기합니다. 이 기간은 수정·재발송 요청과 문의에 대응하기 위한 것입니다.</li>
+        <li>다만 관련 법령에 따라 다음 기록은 정해진 기간 동안 보관합니다.
+          <ul>
+            <li>계약 또는 청약철회 등에 관한 기록: 5년 (전자상거래 등에서의 소비자보호에 관한 법률)</li>
+            <li>대금 결제 및 재화 등의 공급에 관한 기록: 5년 (같은 법)</li>
+            <li>소비자의 불만 또는 분쟁 처리에 관한 기록: 3년 (같은 법)</li>
+          </ul>
+        </li>
+        <li>이용자가 개인정보의 삭제를 요청한 경우에는 위 기간에도 불구하고 지체 없이 파기합니다. 다만 법령상 보존이 필요한 기록은 해당 기간 동안 보관합니다.</li>
+      </ol>
+    </div>
+    <div class="art">
+      <h3>파기 방법</h3>
+      <p>보유 기간이 지나거나 처리 목적이 달성된 개인정보는 지체 없이 파기합니다. 전자적 파일 형태는 복구할 수 없는 방법으로 삭제하고, 종이에 출력된 정보는 분쇄하거나 소각합니다. 이메일로 주고받은 내용은 해당 메일함에서 삭제합니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="p5">
+    <h2>5. 개인정보의 제3자 제공과 처리 위탁</h2>
+    <div class="art">
+      <h3>제3자 제공</h3>
+      <p>회사는 이용자의 개인정보를 원칙적으로 제3자에게 제공하지 않습니다. 다음의 경우에는 예외로 합니다.</p>
+      <ul>
+        <li>이용자가 미리 동의한 경우</li>
+        <li>법령의 규정에 따라 요구가 있는 경우, 또는 수사 목적으로 법령이 정한 절차와 방법에 따라 요청이 있는 경우</li>
+      </ul>
+    </div>
+    <div class="art">
+      <h3>처리 위탁</h3>
+      <p>회사는 원활한 서비스 제공을 위해 다음 업무를 외부에 위탁하며, 위탁 시 개인정보가 안전하게 처리되도록 관리·감독합니다.</p>
+      <ul>
+        <li>웹사이트 호스팅: GitHub, Inc. (GitHub Pages) — 사이트 화면 제공</li>
+        <li>리포트 이메일 발송: 회사가 사용하는 이메일 서비스</li>
+        <li>결제 처리: 사이트에 결제 기능을 연결한 뒤 안내하는 결제 대행사(PG)</li>
+      </ul>
+      <p>결제 기능을 새로 연결하거나 위탁 업체가 바뀌는 경우, 위탁하는 업무의 내용과 수탁자를 이 방침에 미리 공개합니다.</p>
+    </div>
+  </section>
+
+  <section class="card" id="p6">
+    <h2>6. 이용자와 법정대리인의 권리와 행사 방법</h2>
+    <div class="art">
+      <ol>
+        <li>이용자는 언제든지 자신의 개인정보에 대한 열람, 정정, 삭제, 처리 정지를 요구할 수 있습니다.</li>
+        <li>요구는 고객센터 이메일(<b>m.chaerry@kakao.com</b>)로 하실 수 있으며, 회사는 본인 확인 후 지체 없이(법령이 정한 기한 내에) 조치하고 그 결과를 알려 드립니다.</li>
+        <li>이용자가 동의를 철회하면 회사는 수집한 개인정보를 지체 없이 파기합니다. 다만 이미 발송이 시작된 유료 리포트의 대금 정산과 법령상 보존 기록은 예외입니다.</li>
+        <li>만 14세 미만 아동의 개인정보는 수집하지 않으며, 만 14세 미만 아동은 유료 리포트를 신청할 수 없습니다.</li>
+        <li>이용자는 대리인을 통하여 권리를 행사할 수 있습니다. 이 경우 회사는 위임장 등 대리 관계를 확인할 수 있는 서류를 요청할 수 있습니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="card" id="p7">
+    <h2>7. 쿠키와 로컬 저장소</h2>
+    <div class="art">
+      <p>회사는 추적용 쿠키를 사용하지 않습니다. 다만 사이트는 이용자가 입력한 내용을 다음 방문 때 불러올 수 있도록 브라우저의 <b>localStorage</b>(키 이름 <code>dohwa-wiz</code>)에 입력값을 저장합니다.</p>
+      <ul>
+        <li>저장되는 내용: 생년월일, 태어난 시간, 성별, 고민 유형, 상대방 생년월일 등 입력값</li>
+        <li>저장 위치: 이용자의 기기 브라우저. 회사로 전송되지 않습니다.</li>
+        <li>삭제 방법: 브라우저 설정에서 사이트 데이터를 삭제하거나, 브라우저의 시크릿(비공개) 창에서 이용하면 저장되지 않습니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="p8">
+    <h2>8. 개인정보의 안전성 확보 조치</h2>
+    <div class="art">
+      <ul>
+        <li>필요한 최소한의 정보만 수집하고, 목적을 달성하면 지체 없이 파기합니다.</li>
+        <li>개인정보를 처리하는 인원을 대표자로 한정하고, 접근 권한을 최소화합니다.</li>
+        <li>사이트는 HTTPS로 제공되며, 리포트 발송 등 이메일 전송 구간은 암호화 통신을 사용합니다.</li>
+        <li>결제 카드 정보 등 민감한 결제 정보는 회사가 직접 보관하지 않고 결제 대행사를 통해 처리합니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="p9">
+    <h2>9. 개인정보 보호책임자와 권익침해 구제 방법</h2>
+    <div class="art">
+      <h3>개인정보 보호책임자</h3>
+      <div class="biz">
+        <p><span>성명</span>강민채 (대표)</p>
+        <p><span>연락처</span><a href="mailto:m.chaerry@kakao.com">m.chaerry@kakao.com</a></p>
+        <p><span>담당</span>개인정보 처리에 관한 문의, 열람·정정·삭제 요구, 불만 처리</p>
+      </div>
+    </div>
+    <div class="art">
+      <h3>권익침해 구제</h3>
+      <p>개인정보 침해에 대한 상담이나 구제가 필요하면 아래 기관에 문의할 수 있습니다.</p>
+      <ul>
+        <li>개인정보침해신고센터: 국번 없이 118, privacy.kisa.or.kr</li>
+        <li>개인정보분쟁조정위원회: 1833-6972, www.kopico.go.kr</li>
+        <li>대검찰청 사이버수사과: 국번 없이 1301, www.spo.go.kr</li>
+        <li>경찰청 사이버수사국: 국번 없이 182, ecrm.cyber.go.kr</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="card" id="p10">
+    <h2>10. 고지의 의무</h2>
+    <div class="art">
+      <p>이 방침의 내용이 추가·삭제·수정되는 경우, 변경 사항을 사이트에 시행일 7일 전부터 공지합니다. 이용자에게 불리한 중요한 변경의 경우에는 30일 전부터 공지합니다.</p>
+      <p>이 방침은 <b>2026년 12월 1일</b>부터 시행합니다.</p>
+    </div>
+    <p class="warn">이 방침에서 정하지 않은 사항은 「개인정보 보호법」 등 관련 법령과 <a href="terms.html">이용약관</a>에 따릅니다.</p>
+  </section>
+
+  <footer class="foot">
+    상호 쁘띠채리 · 대표 강민채<br>
+    사업자등록번호 222-18-62824 · 통신판매업 신고 준비중<br>
+    고객센터 m.chaerry@kakao.com
+    <nav class="legal" aria-label="약관 및 정책">
+      <a href="terms.html">이용약관(환불규정)</a>
+      <a href="privacy.html" aria-current="page">개인정보처리방침</a>
+      <a href="./">도화 연애사주</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>
