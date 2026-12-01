@@ -2813,14 +2813,16 @@ var LOVE = (function () {
     var w = window.DOHWA_WHO || {}, name = (w.name || '').trim();
     return { nm: name ? name + '님, ' : '', p: w.p || '그 사람' };
   }
-  var GOOD_WORD = { crush: '잘될 날', some: '잘될 날', dating: '더 가까워질 날', crisis: '다시 가까워질 날', ex: '연락이 닿기 좋은 날', breakup: '연락이 닿기 좋은 날', none: '인연이 닿기 좋은 날' };
+  var GOOD_WORD = { crush: '인연이 닿는 날', some: '인연이 닿는 날', dating: '더 가까워질 날', crisis: '다시 가까워질 날', ex: '연락이 닿기 좋은 날', breakup: '연락이 닿기 좋은 날', none: '인연이 닿기 좋은 날' };
+  // "… 날짜 보기"로 붙이면 어색한 문구만 버튼 문장을 따로 둡니다
+  var GOOD_CTA = { crush: '인연이 닿는 날 보기', some: '인연이 닿는 날 보기' };
   function calCopy(rest, duo) {
     var u = who(), gw = GOOD_WORD[concernKey] || '좋은 날';
     var k = rest.filter(function (d) { return d.kind === 'best' || d.kind === 'date' || ((concernKey === 'ex' || concernKey === 'breakup') && d.kind === 'talk'); }).length;
     var av = rest.filter(function (d) { return d.kind === 'avoid'; }).length;
     if (k) return {
       hook: u.nm + (duo ? josa(u.p, '과', '와') + ' ' : '') + gw + '이 이번 달에 ' + k + '일 더 숨어 있어요',
-      cta: (duo ? josa(u.p, '과', '와') + ' ' : '') + gw.replace(/ 날$/, '') + ' 날짜 보기'
+      cta: (duo ? josa(u.p, '과', '와') + ' ' : '') + (GOOD_CTA[concernKey] || gw.replace(/ 날$/, '') + ' 날짜 보기')
     };
     if (av) return { hook: u.nm + (duo ? u.p + '에게 ' : '') + '연락하면 안 되는 날이 ' + av + '일 숨어 있어요', cta: '피해야 할 날짜 보기' };
     return { hook: u.nm + '남은 ' + rest.length + '일의 흐름이 잠겨 있어요', cta: '남은 ' + rest.length + '일 보기' };
