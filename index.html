@@ -2741,6 +2741,10 @@ var LOVE = (function () {
       '<p class="pdesc">2027년 한 해의 연애 흐름을 월별로 짚고, 내 사주를 직접 읽은 심화 리포트를 이메일로 보내 드려요. 오락·참고용이에요.</p>' +
       '<ul class="pspec"><li>월별 연애 흐름과 만남이 몰리는 달</li><li>도화가 들어오는 달, 배우자성이 움직이는 달</li><li>지금 고민에 맞춘 1:1 심화 풀이</li><li>결제 확인 후 3영업일 이내 이메일 발송</li></ul>' +
       '<p class="pnote"><b>결제 연동 준비중 · 오픈 예정</b><br>지금은 신청과 결제를 받지 않아요. 오픈하면 이 자리에서 신청할 수 있어요.</p></div>' +
+      '<div class="prod soon" id="prod-duo2027"><div class="prod-head"><h3>2인 궁합 + 2027 신년 연애운<span class="prod-sub">심화 PDF 리포트</span></h3><span class="price">39,000원</span></div>' +
+      '<p class="pdesc">상대방 생년월일시까지 함께 넣고 두 사람의 궁합을 본 뒤, 2027년 흐름까지 심화해서 PDF 리포트로 이메일 발송해 드려요. 오락·참고용이에요.</p>' +
+      '<ul class="pspec"><li>두 사람의 끌림과 갈등 패턴, 오래 가려면 맞춰야 할 점</li><li>2027년 월별 연애 흐름과 만남·다툼이 몰리는 달</li><li>두 사람 기준으로 본 도화가 들어오는 달</li><li>지금 고민에 맞춘 1:1 심화 PDF</li><li>상대방 출생 시간을 모르면 시간을 뺀 정보로 제작</li><li>결제 확인 후 3영업일 이내 이메일 발송</li></ul>' +
+      '<p class="pnote"><b>결제 연동 준비중 · 오픈 예정</b><br>지금은 신청과 결제를 받지 않아요. 오픈하면 이 자리에서 신청할 수 있어요.</p></div>' +
       '</div></section>';
   }
 
@@ -2916,7 +2920,7 @@ var LOVE = (function () {
     var c = LOVE.calendar30(lastA, lastB, td);
     var cnt = function (k) { return c.days.filter(function (d) { return d.kind === k; }).length; };
     var b0 = c.best[0];
-    prodBlock('prod-cal', lastB ? '그 사람과의 30일 달력' : '30일 연애 달력', lastB ? '예시 가격 4,900원' : '예시 가격 2,900원',
+    prodBlock('prod-cal', lastB ? '그 사람과의 30일 달력' : '30일 연애 달력', '예시 가격 3,900원',
       '오늘부터 30일 동안 연락하기 좋은 날, 고백·데이트 좋은 날, 피할 날을 날짜로 짚어요.',
       (lastB ? '' : '<p class="needp">상대 생일을 넣으면 두 사람 기준 달력으로 바뀌어요. <button type="button" class="linkbtn addp">상대 생일 넣기</button></p>') + '<p>앞으로 30일 중 <b>고백·데이트 좋은 날 ' + cnt('best') + '일</b>, <b>데이트 좋은 날 ' + cnt('date') + '일</b>, <b>피할 날 ' + cnt('avoid') + '일</b>이 있어요.</p>' +
       (b0 ? '<p>가장 가까운 좋은 날은 <b>' + b0.m + '월 ' + b0.d + '일(' + b0.wd + ')</b>이에요.' + (unlocked['prod-cal'] ? '' : ' 나머지 날짜와 이유는 전체 보기에서 확인하세요.') + '</p>' : ''),
@@ -2929,7 +2933,7 @@ var LOVE = (function () {
         '<p class="ptype">' + esc(mn.type) + '</p><p class="ptags">' + mn.tags.map(esc).join(' ') + '</p><p>' + esc(mn.one) + '</p>',
         mn.sections.map(function (s) { return '<h4>' + esc(s.h) + '</h4><p>' + esc(s.p) + '</p>'; }).join(''), false, manualCopy(mn));
       var rn = LOVE.reunion(lastA, lastB, lastPr, td);
-      prodBlock('prod-reunion', '재회 정밀 리포트', '예시 가격 4,900원',
+      prodBlock('prod-reunion', '재회 정밀 리포트', '예시 가격 3,900원',
         '헤어진 원인의 구조, 다시 연락이 오기 쉬운 달, 단계별 연락 문구, 재회해도 반복될 문제를 정리해요.',
         '<div class="chips"><span class="chip acc">' + esc(rn.level) + '</span></div>',
         '<p>' + esc(rn.levelText) + '</p>' +
@@ -2944,7 +2948,7 @@ var LOVE = (function () {
         '<p class="warn">상대가 분명히 연락을 원치 않는다고 했거나 연락을 차단했다면 거기서 멈추세요. 재회는 두 사람이 모두 원할 때만 의미가 있어요.</p>', false, reunionCopy(rn));
     } else {
       prodBlock('prod-manual', '그 사람 연애 설명서', '예시 가격 3,900원', '상대 사주 기준으로 그 사람이 연애를 시작하고, 표현하고, 질투하고, 이별하는 방식을 풀어요.', '', '', true);
-      prodBlock('prod-reunion', '재회 정밀 리포트', '예시 가격 4,900원', '헤어진 원인의 구조, 다시 연락이 오기 쉬운 달, 단계별 연락 문구, 재회해도 반복될 문제를 정리해요.', '', '', true);
+      prodBlock('prod-reunion', '재회 정밀 리포트', '예시 가격 3,900원', '헤어진 원인의 구조, 다시 연락이 오기 쉬운 달, 단계별 연락 문구, 재회해도 반복될 문제를 정리해요.', '', '', true);
     }
     stickySetup();
   }
@@ -2959,9 +2963,9 @@ var LOVE = (function () {
   function paidHtml() {
     return '<section class="card"><h2>더 자세한 리포트</h2>' +
       '<p class="sub">아래 리포트는 결제 기능을 연결하기 전 화면이에요. 실제 서비스에서는 여기서 결제로 이어져요.</p><div class="locks">' +
-      lockCard('월별 연애운 12개월', '이번 달부터 12개월 동안 만남이 몰리는 달, 다툼이 생기기 쉬운 달, 고백하기 좋은 달을 월별로 짚어요.', '예시 가격 2,900원') +
+      lockCard('월별 연애운 12개월', '이번 달부터 12개월 동안 만남이 몰리는 달, 다툼이 생기기 쉬운 달, 고백하기 좋은 달을 월별로 짚어요.', '예시 가격 3,900원') +
       lockCard('상대와의 궁합 분석', '두 사람의 생년월일로 끌림, 갈등 패턴, 오래 가려면 맞춰야 할 점을 비교해요.', '예시 가격 3,900원') +
-      lockCard('썸에서 연애로 가는 타이밍', '지금 썸이 연애로 이어질 시기와, 내가 먼저 움직여야 하는 시점을 짚어요.', '예시 가격 2,900원') +
+      lockCard('썸에서 연애로 가는 타이밍', '지금 썸이 연애로 이어질 시기와, 내가 먼저 움직여야 하는 시점을 짚어요.', '예시 가격 3,900원') +
       '</div></section>';
   }
 
@@ -3254,7 +3258,7 @@ var LOVE = (function () {
     var cnt = function (arr, k) { return arr.filter(function (d) { return d.kind === k; }).length; };
     var nd = c.nextIdx >= 0 ? c.days[c.nextIdx] : null;
     var item = function (d) { var i = c.days.indexOf(d); return '<li><b>' + d.m + '월 ' + d.d + '일(' + d.wd + ') · ' + esc(d.kindName) + (i === 0 ? ' · 오늘' : ' · D-' + i) + '</b><br>' + esc(pcalAct(d.kind)) + (d.why.length ? ' <span class="why">' + esc(d.why.join(', ')) + '</span>' : '') + (pcalMsgs(d) ? ' <button type="button" class="linkbtn pgo" data-i="' + i + '">이날 보낼 문장 보기</button>' : '') + '</li>'; };
-    var duo = !!lastB, price = duo ? '예시 가격 4,900원' : '예시 가격 2,900원';
+    var duo = !!lastB, price = '예시 가격 3,900원';
     var cc = calCopy(rest, duo);
     prodMeta['sec-pcal'] = { title: duo ? '그 사람과의 30일 달력' : '30일 연애 달력', price: price, cta: cc.cta, hook: cc.hook, open: open };
     var h = duo
