@@ -595,6 +595,43 @@ html.rv-on .big.in-words .w { opacity: 1; transform: none; filter: none; }
 .rules { border: 0; background: var(--surface); border-radius: 22px; }
 .rule .k { border-radius: 50%; }
 .foot { border-top: 1px solid var(--line); }
+
+/* 희소성 카드 · 오늘의 미션 · 관계 5갈래 */
+.dq-rar-head { display: flex; align-items: center; gap: 14px; }
+.dq-rank { flex: none; width: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px 8px; border: 1.5px solid var(--accent); border-radius: 18px; background: var(--accent-soft); }
+.dq-rank small { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--accent-ink); }
+.dq-rank b { font-family: var(--f-display); font-size: 26px; line-height: 1.05; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.dq-rank b em { font-style: normal; font-size: 14px; }
+.dq-rar-body { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.dq-rar-body b { font-family: var(--f-display); font-size: 17px; line-height: 1.45; }
+.dq-rar-why { border-top: 1px solid var(--line); padding-top: 10px; font-size: 13.5px; }
+.dq-mdate { font-size: 12px; font-weight: 700; letter-spacing: 1px; color: var(--accent-ink); }
+.dq-mline { font-family: var(--f-display); font-size: 19px; font-weight: 600; line-height: 1.6; }
+.dq-mtip { font-size: 12.5px; color: var(--ink2); }
+.dq-mrow { display: flex; gap: 8px; flex-wrap: wrap; }
+.dq-mrow .btn2 { flex: 1 1 130px; }
+.dq-thlist { display: flex; flex-direction: column; gap: 10px; }
+.dq-th { border: 1.5px solid var(--line); border-radius: 16px; padding: 13px 15px; background: var(--surface); }
+.dq-th-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; font-size: 15px; }
+.dq-th-h .ico { font-size: 17px; }
+.dq-th-h .tg { font-size: 11px; font-weight: 700; color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 999px; padding: 1px 8px; }
+.dq-th p { margin-top: 6px; font-size: 13.5px; color: var(--ink2); line-height: 1.65; }
+.dq-locked { position: relative; border-radius: 16px; }
+.dq-blur { filter: blur(5px); opacity: .7; pointer-events: none; user-select: none; max-height: 320px; overflow: hidden; padding: 2px; }
+.dq-detail { border: 1px solid var(--line); border-radius: 14px; padding: 13px 15px; margin-bottom: 10px; background: var(--surface); }
+.dq-detail h4 { margin: 0 0 5px; font-family: var(--f-display); font-size: 15px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.dq-detail p { font-size: 13px; color: var(--ink2); }
+.dq-sc { font-size: 12px; font-weight: 700; color: var(--accent-ink); white-space: nowrap; }
+.dq-cover { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 18px 16px; background: var(--surface); border: 1.5px solid var(--accent); border-radius: 16px; }
+.dq-cover .lk { font-size: 24px; line-height: 1; }
+.dq-cover b { font-family: var(--f-display); font-size: 15px; }
+.dq-cover p { font-size: 12.5px; color: var(--ink2); }
+.dq-cover .lock-row { justify-content: center; }
+.dq-cover .btn { width: auto; min-width: 200px; max-width: 300px; padding: 13px 18px; }
+.dq-locked.open .dq-blur { filter: none; opacity: 1; max-height: none; padding: 0; }
+.dq-more { display: flex; flex-wrap: wrap; gap: 8px; }
+.dq-more .btn2 { flex: 1 1 220px; }
+@media (max-width: 420px) { .dq-rank { width: 84px; } .dq-rank b { font-size: 23px; } .dq-mline { font-size: 17.5px; } }
 </style>
 </head>
 <body>
@@ -2362,7 +2399,7 @@ var LOVE = (function () {
     };
   }
 
-  return { pair: pair, calendar30: calendar30, partnerManual: partnerManual, reunion: reunion, ask: askAnswer, ASK_SUGGEST_ME: ASK_SUGGEST_ME, ASK_SUGGEST_PAIR: ASK_SUGGEST_PAIR, likeUs: likeUs, guide: guide, pairGrow: pairGrow, hardTruth: hardTruth, pairHard: pairHard, PAIR_CONCERN: PAIR_CONCERN, DEEP: DEEP, GROUP_NAMES: GROUP_NAMES, SEASON_NAME: SEASON_NAME, SEASON_BASE: SEASON_BASE, TEMP: TEMP, GROUP_HI: GROUP_HI, GROUP_LO: GROUP_LO, CONCERNS: CONCERNS, concernInfo: concernInfo, analyze: analyze, spouseText: spouseText, elemText: elemText, PALACE_GOD: PALACE_GOD, STRONG: STRONG, WEAK: WEAK, ELEM: ELEM, DM: DM };
+  return { pair: pair, calendar30: calendar30, partnerManual: partnerManual, reunion: reunion, ask: askAnswer, ASK_SUGGEST_ME: ASK_SUGGEST_ME, ASK_SUGGEST_PAIR: ASK_SUGGEST_PAIR, likeUs: likeUs, guide: guide, pairGrow: pairGrow, hardTruth: hardTruth, pairHard: pairHard, PAIR_CONCERN: PAIR_CONCERN, DEEP: DEEP, GROUP_NAMES: GROUP_NAMES, SEASON_NAME: SEASON_NAME, SEASON_BASE: SEASON_BASE, TEMP: TEMP, GROUP_HI: GROUP_HI, GROUP_LO: GROUP_LO, CONCERNS: CONCERNS, concernInfo: concernInfo, analyze: analyze, spouseText: spouseText, elemText: elemText, PALACE_GOD: PALACE_GOD, STRONG: STRONG, WEAK: WEAK, ELEM: ELEM, DM: DM, dohwaOf: dohwaOf };
 })();
 
 </script>
@@ -2472,7 +2509,7 @@ var LOVE = (function () {
       ? [['sec-pair', '궁합 케미'], ['sec-pcal', '30일 달력'], ['pairlike', '상대 호감']]
       : tab === 'guide'
       ? [['pairgrow', '발전하려면'], ['pairguide', '공략집']]
-      : [['sec-pattern', '연애 패턴'], ['sec-match', '끌리는 사람'], ['cbox', '지금 고민'], ['sec-year', '올해·내년'], ['sec-saju', '사주 원국']];
+      : [['sec-pattern', '연애 패턴'], ['sec-match', '끌리는 사람'], ['sec-threads', '관계 5갈래'], ['cbox', '지금 고민'], ['sec-year', '올해·내년'], ['sec-saju', '사주 원국']];
     return '<nav class="toc" aria-label="결과 목차">' + items.map(function (x) {
       return '<button type="button" data-t="' + x[0] + '">' + x[1] + '</button>';
     }).join('') + '</nav>';
@@ -2556,6 +2593,247 @@ var LOVE = (function () {
       '<div class="kv"><b>도화(인기·매력)</b><span>' + esc(dh) + '</span></div></section>';
     return h;
   }
+
+  // ===== 도화·연애 기운 희소성 카드 =====
+  var WK = ['일', '월', '화', '수', '목', '금', '토'];
+  function hash32(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+    return h;
+  }
+  function chartKey(a) {
+    var p = a.p;
+    return [p.year.s, p.year.b, p.month.s, p.month.b, p.day.s, p.day.b, p.hour ? p.hour.s : 'x', p.hour ? p.hour.b : 'x'].join('.');
+  }
+  function todayKey() {
+    var n = new Date();
+    return n.getFullYear() + '-' + (n.getMonth() + 1) + '-' + n.getDate();
+  }
+  // 일간·일지·월지 세 글자의 오행 배합과 도화 위치로 매기는 점수(같은 조합이면 항상 같은 점수)
+  function rarScore(se, de, me, ds, db, mb) {
+    var seen = {}, kinds = 0, es = [se, de, me];
+    for (var i = 0; i < 3; i++) { if (!seen[es[i]]) { seen[es[i]] = 1; kinds++; } }
+    var s = kinds === 3 ? 34 : kinds === 2 ? 20 : 8;
+    if (LOVE.dohwaOf(mb) === db) s += 26;
+    if (LOVE.dohwaOf(db) === mb) s += 6;
+    if (se === de) s += 4;
+    s += (hash32(ds + '#' + db + '#' + mb) % 7) / 10;
+    return s;
+  }
+  function rarityOf(a) {
+    var ds = a.p.day.s, db = a.p.day.b, mb = a.p.month.b;
+    var mine = rarScore(a.p.day.sE, a.p.day.bE, a.p.month.bE, ds, db, mb);
+    var total = 0, over = 0;
+    for (var i = 0; i < 60; i++) {
+      var st = i % 10, br = i % 12, g = SJ.gz(st, br);
+      for (var m = 0; m < 12; m++) {
+        total++;
+        if (rarScore(g.sE, g.bE, SJ.branchElem(m), st, br, m) > mine) over++;
+      }
+    }
+    var top = over / total * 100;
+    if (top < 0.4) top = 0.4;
+    var pct = top < 10 ? top.toFixed(1) : String(Math.round(top));
+    var seen = {}, kinds = 0, es = [a.p.day.sE, a.p.day.bE, a.p.month.bE];
+    for (var k = 0; k < 3; k++) { if (!seen[es[k]]) { seen[es[k]] = 1; kinds++; } }
+    var dhDay = LOVE.dohwaOf(mb) === db;
+    var label = dhDay
+      ? (kinds === 3 ? '도화가 배우자궁에 앉은 균형형' : '도화가 배우자궁에 앉은 직선형')
+      : (kinds === 3 ? '인연의 균형이 잡힌 타입' : kinds === 2 ? '한쪽으로 기우는 결의 타입' : '한 기운에 집중된 타입');
+    var why = '일간 ' + E[a.p.day.sE] + ' · 일지 ' + E[a.p.day.bE] + ' · 월지 ' + E[a.p.month.bE] +
+      (dhDay ? ' · 일지 도화' : '') + ' — ' + (kinds === 3 ? '세 기운이 고르게 나뉜 배합' : kinds === 2 ? '두 기운이 겹친 배합' : '한 기운으로 모인 배합') + '이에요.';
+    return { pct: pct, label: label, why: why };
+  }
+  function rarityHtml(a) {
+    var r = rarityOf(a);
+    return '<section class="card" id="sec-rarity"><span class="tag">희소성</span>' +
+      '<h2>내 도화·연애 기운은 얼마나 드문 편일까</h2>' +
+      '<div class="dq-rar-head"><div class="dq-rank"><small>상위</small><b>' + r.pct + '<em>%</em></b></div>' +
+      '<div class="dq-rar-body"><b>' + esc(r.label) + '</b><p class="sub">일주·월지 조합 720가지 중에서 이 자리예요.</p></div></div>' +
+      '<p class="dq-rar-why">' + esc(r.why) + '</p>' +
+      '<p class="sub">도화 위치와 오행 배합만 본 참고 지표예요. 같은 생년월일시면 늘 같은 수치가 나오고, 높고 낮음이 좋고 나쁨은 아니에요.</p></section>';
+  }
+
+  // ===== 오늘의 연애 미션 (날짜 + 사주 조합으로 매일 바뀜) =====
+  var MISSION_KIND = { crush: 'pursue', some: 'pursue', none: 'pursue', dating: 'dating', crisis: 'heal', breakup: 'heal', ex: 'heal' };
+  var MISSIONS = {
+    pursue: [
+      '오늘은 먼저 가볍게 안부 톡 하나 보내보기',
+      '좋아하는 사람에게 오늘 본 하늘 사진 한 장 보내기',
+      '답을 기다리지 말고, 내가 먼저 질문 하나 던져보기',
+      '상대가 좋아하는 걸 하나 떠올려 보고, 그 얘기로 말 걸기',
+      '칭찬은 구체적으로. "오늘 옷 색 좋다"처럼 한마디',
+      '약속은 "언제든 좋아" 대신 날짜 두 개를 골라 물어보기',
+      '대화가 끊겼다면 마지막 메시지에 가볍게 이어 붙이기',
+      '오늘 한 번은 웃는 얼굴로 눈 맞추고 인사하기',
+      '상대 얘기를 들을 때 조언 대신 질문 하나 더 하기',
+      '내 매력 포인트 하나 정해서 오늘 눈에 띄게 하기',
+      '혼자 30분 마음 정리하고, 그다음에 연락하기',
+      '연락 빈도를 재지 말고 오늘 한 번만 먼저 보내기',
+      '썸이라면 "우리"라는 말 한 번 자연스럽게 써보기',
+      '좋아하는 마음을 오늘 한 번은 말 대신 표정으로 보여주기'
+    ],
+    dating: [
+      '오늘은 고마운 점 하나를 말로 전하기',
+      '휴대폰 내려놓고 10분은 눈 보고 이야기하기',
+      '다음 데이트는 내가 코스 하나 짜서 제안하기',
+      '사진 한 장 같이 찍어 두기',
+      '상대가 요즘 힘들어하는 일 한 가지 물어보기',
+      '평소 안 하던 칭찬 한마디, 구체적으로 하기',
+      '이번 주에 둘만의 짧은 산책 시간 만들기',
+      '서운한 게 있다면 잘잘못보다 "나도 힘들었어"로 시작하기',
+      '상대 취향인 노래 하나 골라 보내기',
+      '함께 해보고 싶은 거 하나 물어보기',
+      '오늘은 서운한 티 대신 원하는 걸 한 문장으로 말하기',
+      '기념일 아닌 날에 작은 선물 하나 준비하기'
+    ],
+    heal: [
+      '오늘은 그 사람 SNS를 한 번도 열지 않기',
+      '오랜 친구에게 먼저 안부 보내기',
+      '나를 위한 데이트 코스 하나 정해서 혼자 가보기',
+      '새벽 감정이 올라오면 메모만 하고 보내지 않기',
+      '오늘 한 번은 밖에서 20분 걷기',
+      '정리하고 싶은 말이 있다면 보내지 말고 소리 내 읽어보기',
+      '잘 버틴 나에게 칭찬 한마디 남기기',
+      '미련이 올라올 때 "그때 나는 최선이었다" 한 번 되뇌기',
+      '새 사람 만날 자리 하나 잡아보기',
+      '좋아하는 음식 하나 먹으면서 오늘을 나로 채우기',
+      '연락하고 싶은 마음이 세 번 올라오면 그중 한 번만 참아보기',
+      '내 방 한 곳 정리하고 새 마음 들어올 자리 만들기'
+    ]
+  };
+  var MISSION_NOTE = {
+    pursue: '먼저 움직이는 쪽이 오늘의 흐름을 열어요.',
+    dating: '이미 이어진 관계는 작은 표현이 오래가요.',
+    heal: '오늘은 나를 먼저 챙기는 게 다음 인연을 준비하는 일이에요.'
+  };
+  var lastMissionShare = '';
+  function missionOf(a) {
+    var kind = MISSION_KIND[concernKey] || 'pursue';
+    var pool = MISSIONS[kind];
+    var idx = hash32(todayKey() + '|' + chartKey(a) + '|' + kind) % pool.length;
+    return { text: pool[idx], note: MISSION_NOTE[kind] };
+  }
+  function missionHtml(a) {
+    var m = missionOf(a), n = new Date();
+    var dl = (n.getMonth() + 1) + '월 ' + n.getDate() + '일 (' + WK[n.getDay()] + ')';
+    lastMissionShare = '[도화 연애사주] ' + dl + ' 오늘의 연애 미션\n"' + m.text + '"\nhttps://dohwasaju.kr/';
+    return '<section class="card" id="sec-mission"><span class="tag">오늘의 미션</span>' +
+      '<p class="dq-mdate">' + dl + ' · 오늘의 연애 미션</p>' +
+      '<p class="dq-mline">“' + esc(m.text) + '”</p>' +
+      '<p class="dq-mtip">' + esc(m.note) + ' 날짜와 내 사주 구성을 함께 계산해 골랐어요. 매일 0시에 바뀝니다.</p>' +
+      '<div class="dq-mrow"><button type="button" class="btn2 mcopy">문장 복사</button>' +
+      '<button type="button" class="btn2 mshare">공유하기</button></div></section>';
+  }
+
+  // ===== 관계 5갈래 티저 + 잠금 해제 =====
+  var THREADS = [
+    { key: 'support', ico: '🌱', name: '나를 밀어주는 사람', tag: '응원형' },
+    { key: 'mirror', ico: '🪞', name: '나와 닮은 사람', tag: '동질형' },
+    { key: 'care', ico: '🧺', name: '내가 챙기는 사람', tag: '케어형' },
+    { key: 'lead', ico: '🧭', name: '내가 이끄는 사람', tag: '리드형' },
+    { key: 'tense', ico: '⚡', name: '나를 긴장시키는 사람', tag: '자극형' }
+  ];
+  function thScore(a, key) {
+    var base = 66 + (hash32(key + '|' + chartKey(a)) % 21);
+    if (key === 'mirror' && (a.palaceGod === '비견' || a.palaceGod === '겁재')) base += 6;
+    if (key === 'care' && a.spouse.count >= 2) base += 5;
+    if (key === 'lead' && a.strong) base += 5;
+    if (key === 'tense' && a.dohwa.where.length) base += 7;
+    if (key === 'support' && !a.strong) base += 5;
+    return Math.max(58, Math.min(96, base));
+  }
+  function threadsOf(a) {
+    var pg = a.palaceGod, dh = a.dohwa.where;
+    var same = (pg === '비견' || pg === '겁재');
+    return THREADS.map(function (t) {
+      var teaser = '', detail = '';
+      if (t.key === 'support') {
+        teaser = a.strong
+          ? '내가 앞서 나갈 때 "잠깐, 괜찮아?" 하고 브레이크를 잡아 주는 사람. 기대는 법을 알려 주는 인연이에요.'
+          : '내가 흔들릴 때 "네 잘못 아니야" 한마디로 중심을 잡아 주는 사람. 힘을 빼도 된다는 걸 알려 주는 인연이에요.';
+        detail = a.strong
+          ? '일간 힘이 강한 편이라 혼자 결정하고 혼자 감당하는 습관이 있어요. 이 갈래의 사람은 내 결정을 뒤집지 않으면서 무리한 부분만 짚어 줘요. "네 덕분에 편했다"를 말로 남기면 오래가요.'
+          : '일간 힘이 약한 편이라 상대의 지지가 관계의 안전판이 돼요. 다만 기대는 것과 맡기는 것은 달라요. 내 몫은 내가 챙기고 응원만 받는 균형이 오래가요.';
+      } else if (t.key === 'mirror') {
+        teaser = same
+          ? '취향과 말투가 닮아 처음부터 편한 사람. 같은 자리에서 부딪히면 은근한 경쟁이 생기는 갈래예요.'
+          : '설명하지 않아도 통하는 사람. 닮은 만큼 서운한 지점도 똑같이 보이는 갈래예요.';
+        detail = '배우자궁에 ' + pg + josa(pg, '이', '가') + ' 앉아 있어요. ' + LOVE.PALACE_GOD[pg] + ' ' +
+          (same ? '편한 만큼 서로의 자리를 지켜 주는 게 관건이에요. 비교하거나 점수 매기는 순간이 관계를 지치게 해요.'
+                : '닮은 사람과는 편하지만, 같은 약점이 함께 나올 수 있어요. 한 사람이 먼저 말로 정리하는 습관이 필요해요.');
+      } else if (t.key === 'care') {
+        teaser = '내가 먼저 챙기고 싶어지는 사람. 밥·일정·컨디션을 챙기는 게 내 애정 표현이 되는 상대예요.';
+        detail = '배우자성이 ' + a.spouse.count + '개인 구조라 돌봄이 애정 표현으로 나와요. 다만 주는 만큼 기대가 쌓이면 어느 순간 서운함으로 바뀌어요. 챙기기 전에 "내가 하고 싶어서 하는 건지" 한 번만 확인하세요.';
+      } else if (t.key === 'lead') {
+        teaser = a.strong
+          ? '내가 방향을 정하면 따라와 주는 사람. 리드하는 게 편한 만큼 "너는 어때?" 한마디가 관계를 살려요.'
+          : '내가 먼저 다가가고 이끌 때 잘 맞는 사람. 다만 내가 지칠 때 누가 나를 이끌어 줄지도 함께 봐야 해요.';
+        detail = a.strong
+          ? '일간 힘이 강해 관계의 주도권이 자연스럽게 나에게 와요. 상대가 따라와 주는 게 편하지만, 결정을 계속 혼자 하면 상대는 점점 조용해져요. 중요한 선택은 하나씩 상대에게 넘겨 보세요.'
+          : '일간 힘이 약한 편인데도 이 갈래에서는 내가 이끄는 쪽이 돼요. 익숙하지 않아 금방 지칠 수 있어요. "이번엔 네가 정해 줘"를 연습해 보세요.';
+      } else {
+        teaser = dh.length
+          ? '도화가 ' + dh.join('·') + '에 있어서, 한 번에 시선을 빼앗는 사람에게 약해요. 설렘과 불안이 같이 오는 갈래예요.'
+          : '첫눈에 강하게 끌리는 사람. 내 기준 밖의 사람이라 긴장되고, 그 긴장이 설렘처럼 느껴져요.';
+        detail = dh.length
+          ? '원국 도화(' + dh.join(', ') + ')가 강한 끌림을 만들어요. 이 갈래의 사람에게는 시작이 빠르고 감정 기복도 큰 편이에요. 연락 빈도와 표현 방식을 초반에 맞춰 두면 긴장이 설렘으로만 남아요.'
+          : '원국에 도화가 없어서 끌림이 운에서 들어오는 해에 몰려요. 이 갈래의 사람은 그 시기에 강하게 다가와요. 결정은 최소 두 번 만난 뒤에 하세요.';
+      }
+      return { ico: t.ico, name: t.name, tag: t.tag, teaser: teaser, detail: detail, score: thScore(a, t.key) };
+    });
+  }
+  function renderThreads() {
+    var el = $('sec-threads');
+    if (!el) return;
+    if (!lastA) { el.innerHTML = ''; return; }
+    var list = threadsOf(lastA);
+    var open = !!unlocked['prod-threads'];
+    var h = '<span class="tag">관계 5갈래</span><h2>내가 만나는 인연은 다섯 갈래로 갈려요</h2>' +
+      '<p class="sub">일간·배우자궁·도화·배우자성을 기준으로 나눈 다섯 유형이에요. 각 갈래의 상세 풀이와 궁합 지수는 아래에서 열 수 있어요.</p>' +
+      '<div class="dq-thlist">' + list.map(function (t) {
+        return '<div class="dq-th"><div class="dq-th-h"><span class="ico">' + t.ico + '</span><b>' + esc(t.name) + '</b><span class="tg">' + esc(t.tag) + '</span></div><p>' + esc(t.teaser) + '</p></div>';
+      }).join('') + '</div>' +
+      '<div class="dq-locked' + (open ? ' open' : '') + '">' +
+      '<div class="dq-blur" aria-hidden="' + (open ? 'false' : 'true') + '">' + list.map(function (t) {
+        return '<div class="dq-detail"><h4><span>' + t.ico + ' ' + esc(t.name) + '</span><span class="dq-sc">궁합 지수 ' + t.score + '</span></h4><p>' + esc(t.detail) + '</p></div>';
+      }).join('') + '</div>' +
+      (open ? '' : '<div class="dq-cover"><span class="lk">🔒</span><b>다섯 갈래 상세 풀이 · 궁합 지수</b>' +
+        '<p>유형별로 어떻게 다가가고 무엇을 조심할지, 궁합 지수까지 정리했어요.</p>' +
+        '<div class="lock-row"><span class="price">3,900원</span><button type="button" class="btn th-unlock">잠금 해제</button></div>' +
+        '<p class="sub">결제 연결 전이라 지금은 누르면 미리 열려요.</p></div>') +
+      '</div>' +
+      '<div class="dq-more"><button type="button" class="btn2 sm" data-go="sec-premium">신년 심화 19,900원 · 2인 궁합 29,900원 보기</button></div>' +
+      '<p class="sub">궁합 지수는 두 사람을 실제로 만나 본 결과가 아니라, 사주 구성만으로 계산한 참고 값이에요.</p>';
+    el.innerHTML = h;
+  }
+  document.addEventListener('click', function (e) {
+    var u = e.target && e.target.closest ? e.target.closest('.th-unlock') : null;
+    if (!u) return;
+    unlocked['prod-threads'] = true;
+    renderThreads();
+    toast('결제 연결 전 미리보기로 열었어요');
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.mcopy') : null;
+    if (!b) return;
+    copyText(lastMissionShare, '미션을 복사했어요');
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.mshare') : null;
+    if (!b) return;
+    if (navigator.share) {
+      navigator.share({ title: '도화 연애사주 · 오늘의 연애 미션', text: lastMissionShare }).catch(function () {});
+    } else {
+      copyText(lastMissionShare, '공유 문구를 복사했어요');
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('.dq-more [data-go]') : null;
+    if (!b) return;
+    var el = $(b.getAttribute('data-go'));
+    if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
 
   function guideHtml() {
     return '<section class="card prose" id="sec-guide"><span class="tag">공략</span><h2>이 사람 공략하기</h2>' +
@@ -3313,9 +3591,9 @@ var LOVE = (function () {
       pr = LOVE.pair(a, b); lastPr = pr; lastB = b; lastNow = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
     }
 
-    $('result').innerHTML = heroHtml(a) + '<section class="card" id="sec-pcal"></section>' +
+    $('result').innerHTML = heroHtml(a) + rarityHtml(a) + missionHtml(a) + '<section class="card" id="sec-pcal"></section>' +
       (pr ? '<div class="mtabs" role="tablist"><button type="button" role="tab" data-tab="me" aria-selected="true">내 사주</button><button type="button" role="tab" data-tab="pair" aria-selected="false">궁합</button><button type="button" role="tab" data-tab="guide" aria-selected="false">공략</button></div>' : '') +
-      '<div id="tab-me" class="tabpanel">' + tocHtml('me') + pillarsHtml(a, inp) + patternHtml(a) + matchHtml(a, gender) +
+      '<div id="tab-me" class="tabpanel">' + tocHtml('me') + pillarsHtml(a, inp) + patternHtml(a) + matchHtml(a, gender) + '<section class="card" id="sec-threads"></section>' +
       '<section class="card prose" id="cbox"></section>' + yearsHtml(a) + elemHtml(a) + '</div>' +
       (pr ? '<div id="tab-pair" class="tabpanel" hidden>' + tocHtml('pair') + pairHtml(a, b, pr) + '</div>' : '') +
       (pr ? '<div id="tab-guide" class="tabpanel" hidden>' + tocHtml('guide') + guideHtml() + '</div>' : '') +
@@ -3336,6 +3614,7 @@ var LOVE = (function () {
     setupAsk(!!pr);
     unlocked = {};
     renderPremium();
+    renderThreads();
     $('result').addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target.closest('.linkbtn') : null;
       if (!t) return;
