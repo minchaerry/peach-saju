@@ -2711,16 +2711,22 @@ var LOVE = (function () {
     var idx = hash32(todayKey() + '|' + chartKey(a) + '|' + kind) % pool.length;
     return { text: pool[idx], note: MISSION_NOTE[kind] };
   }
-  function missionHtml(a) {
+  function missionInner(a) {
     var m = missionOf(a), n = new Date();
     var dl = (n.getMonth() + 1) + '월 ' + n.getDate() + '일 (' + WK[n.getDay()] + ')';
     lastMissionShare = '[도화 연애사주] ' + dl + ' 오늘의 연애 미션\n"' + m.text + '"\nhttps://dohwasaju.kr/';
-    return '<section class="card" id="sec-mission"><span class="tag">오늘의 미션</span>' +
+    return '<span class="tag">오늘의 미션</span>' +
       '<p class="dq-mdate">' + dl + ' · 오늘의 연애 미션</p>' +
       '<p class="dq-mline">“' + esc(m.text) + '”</p>' +
       '<p class="dq-mtip">' + esc(m.note) + ' 날짜와 내 사주 구성을 함께 계산해 골랐어요. 매일 0시에 바뀝니다.</p>' +
       '<div class="dq-mrow"><button type="button" class="btn2 mcopy">문장 복사</button>' +
-      '<button type="button" class="btn2 mshare">공유하기</button></div></section>';
+      '<button type="button" class="btn2 mshare">공유하기</button></div>';
+  }
+  function renderMission() {
+    var el = $('sec-mission');
+    if (!el) return;
+    if (!lastA) { el.innerHTML = ''; return; }
+    el.innerHTML = missionInner(lastA);
   }
 
   // ===== 관계 5갈래 티저 + 잠금 해제 =====
@@ -2966,6 +2972,7 @@ var LOVE = (function () {
         var radio = document.querySelector('input[name="concern"][value="' + concernKey + '"]');
         if (radio) radio.checked = true;
         renderConcern();
+        renderMission();
         refreshLink();
         setHash(currentCode());
       });
@@ -3588,7 +3595,7 @@ var LOVE = (function () {
       pr = LOVE.pair(a, b); lastPr = pr; lastB = b; lastNow = { y: now.getFullYear(), m: now.getMonth() + 1, d: now.getDate() };
     }
 
-    $('result').innerHTML = heroHtml(a) + rarityHtml(a) + missionHtml(a) + '<section class="card" id="sec-pcal"></section>' +
+    $('result').innerHTML = heroHtml(a) + rarityHtml(a) + '<section class="card" id="sec-mission"></section>' + '<section class="card" id="sec-pcal"></section>' +
       (pr ? '<div class="mtabs" role="tablist"><button type="button" role="tab" data-tab="me" aria-selected="true">내 사주</button><button type="button" role="tab" data-tab="pair" aria-selected="false">궁합</button><button type="button" role="tab" data-tab="guide" aria-selected="false">공략</button></div>' : '') +
       '<div id="tab-me" class="tabpanel">' + tocHtml('me') + pillarsHtml(a, inp) + patternHtml(a) + matchHtml(a, gender) + '<section class="card" id="sec-threads"></section>' +
       '<section class="card prose" id="cbox"></section>' + yearsHtml(a) + elemHtml(a) + '</div>' +
@@ -3612,6 +3619,7 @@ var LOVE = (function () {
     unlocked = {};
     renderPremium();
     renderThreads();
+    renderMission();
     $('result').addEventListener('click', function (e) {
       var t = e.target && e.target.closest ? e.target.closest('.linkbtn') : null;
       if (!t) return;
