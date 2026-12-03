@@ -2646,7 +2646,7 @@ var LOVE = (function () {
     return '<section class="card" id="sec-rarity"><span class="tag">희소성</span>' +
       '<h2>내 도화·연애 기운은 얼마나 드문 편일까</h2>' +
       '<div class="dq-rar-head"><div class="dq-rank"><small>상위</small><b>' + r.pct + '<em>%</em></b></div>' +
-      '<div class="dq-rar-body"><b>' + esc(r.label) + '</b><p class="sub">일주·월지 조합 720가지 중에서 이 자리예요.</p></div></div>' +
+      '<div class="dq-rar-body"><b>' + esc(r.label) + '</b><p class="sub">같은 생년월일시면 늘 같은 수치가 나와요.</p></div></div>' +
       '<p class="dq-rar-why">' + esc(r.why) + '</p>' +
       '<p class="sub">일주·월지 720가지 조합 중 같은 조건(배우자궁 십성·일지 도화·오행 배합)이 ' + r.match + '가지예요. 같은 생년월일시면 늘 같은 수치가 나오고, 높고 낮음이 좋고 나쁨은 아니에요.</p></section>';
   }
@@ -2756,7 +2756,7 @@ var LOVE = (function () {
         teaser = same
           ? '취향과 말투가 닮아 처음부터 편한 사람. 같은 자리에서 부딪히면 은근한 경쟁이 생기는 갈래예요.'
           : '설명하지 않아도 통하는 사람. 닮은 만큼 서운한 지점도 똑같이 보이는 갈래예요.';
-        detail = '배우자궁에 ' + pg + josa(pg, '이', '가') + ' 앉아 있어요. ' + LOVE.PALACE_GOD[pg] + ' ' +
+        detail = '배우자궁에 ' + josa(pg, '이', '가') + ' 앉아 있어요. ' + LOVE.PALACE_GOD[pg] + ' ' +
           (same ? '편한 만큼 서로의 자리를 지켜 주는 게 관건이에요. 비교하거나 점수 매기는 순간이 관계를 지치게 해요.'
                 : '닮은 사람과는 편하지만, 같은 약점이 함께 나올 수 있어요. 한 사람이 먼저 말로 정리하는 습관이 필요해요.');
       } else if (t.key === 'care') {
