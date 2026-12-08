@@ -637,6 +637,30 @@ html.rv-on .big.in-words .w { opacity: 1; transform: none; filter: none; }
 </style>
 </head>
 <body>
+<script>
+/* ===== 매번 초기 화면에서 시작 =====
+   새로고침·뒤로가기로 다시 열 때는 주소에 남은 이전 결과(#r-...)를 되살리지 않아요.
+   다른 사람이 보낸 공유 링크로 들어올 때만 그 결과를 한 번 보여줍니다. */
+(function () {
+  function navType() {
+    try {
+      var e = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+      if (e && e.type) return e.type;
+      if (performance.navigation) return ({ 0: 'navigate', 1: 'reload', 2: 'back_forward' })[performance.navigation.type] || '';
+    } catch (err) {}
+    return '';
+  }
+  function clean() {
+    if (!location.hash) return;
+    try { history.replaceState(null, '', location.pathname + location.search); }
+    catch (err) { try { location.hash = ''; } catch (e2) {} }
+  }
+  var t = navType();
+  if (t === 'reload' || t === 'back_forward') clean();
+  // 브라우저가 캐시에서 되살린 화면(bfcache)도 초기 화면으로 다시 엽니다.
+  window.addEventListener('pageshow', function (ev) { if (ev.persisted) location.reload(); });
+})();
+</script>
 <div class="wrap">
   <header class="topbar">
     <div class="brand"><span class="seal" aria-hidden="true"><svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pkS" cx="36%" cy="40%" r="72%"><stop offset="0" stop-color="#FFE6D2"/><stop offset=".45" stop-color="#FFB592"/><stop offset="1" stop-color="#EC6A8C"/></radialGradient></defs><path d="M60 31C31 17 7 42 13 72c6 29 33 41 47 32 14 9 41-3 47-32 6-30-18-55-47-41z" fill="url(#pkS)"/><path d="M60 33c-8 20-9 48 0 70" fill="none" stroke="#D9557A" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path d="M60 32c0-7 2-13 6-17" fill="none" stroke="#7A4B3A" stroke-width="3.2" stroke-linecap="round"/><path d="M64 21c10-14 32-14 40-6-12 12-30 14-40 6z" fill="#6E9E64"/><path d="M66 20c13-4 26-6 36-5" fill="none" stroke="#4F7D49" stroke-width="1.4" stroke-linecap="round"/><path d="M58 23c-8-12-24-12-30-6 8 10 22 12 30 6z" fill="#8DB97F"/></svg></span><span><b>도화</b><small>AI 연애 命式 讀本</small></span></div>
@@ -3687,7 +3711,10 @@ var LOVE = (function () {
   function refreshLink() { var el = $('sharelink'); if (el) el.value = shareUrl(); }
   function setHash(code) {
     lastCode = code;
-    try { if (location.hash.replace(/^#/, '') !== code) location.hash = code; } catch (e) {}
+    /* 내 입력값을 주소(#r-...)에 남기지 않아요. 새로고침·재접속하면 초기 화면으로 열립니다.
+       공유용 링크는 shareUrl()이 현재 입력값으로 그때그때 만들어요. */
+    try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); }
+    catch (e) { try { location.hash = ''; } catch (e2) {} }
   }
   function fillForm(d) {
     var i = d.inp;
@@ -3823,8 +3850,11 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){retur
 var W=$id('wiz'), RES=$id('result'), HEAD=document.querySelector('.head'), NOTE=$id('mynote'), EX=$id('ex');
 
 var S={concern:null,ctx:{},name:'',gender:'F',birth:'',tmode:'exact',time:'',sijin:null,region:'seoul',partner:{birth:'',tunk:true,time:'',rel:''},pon:false,wish:'',agree:false,myHash:''};
-try{var saved=JSON.parse(localStorage.getItem('dohwa-wiz')||'null'); if(saved&&typeof saved==='object'){for(var k in saved) if(k in S) S[k]=saved[k]; S.agree=false;}}catch(e){}
-function save(){try{localStorage.setItem('dohwa-wiz',JSON.stringify(S));}catch(e){}}
+/* ===== 늘 초기 화면에서 시작 =====
+   예전에는 진행 상태를 localStorage(dohwa-wiz)에 남겨 두고 다음 접속에 되살렸어요.
+   이제는 저장하지도, 되살리지도 않고, 예전 방문이 남긴 값도 여기서 지웁니다. */
+try{localStorage.removeItem('dohwa-wiz');}catch(e){}
+function save(){}
 
 var CONCERNS=[
  {v:'crush',k:'戀',t:'짝사랑',d:'혼자 좋아하고 있어요',p:true},
@@ -3899,7 +3929,7 @@ function render(){
   }
   else if(id==='name'){
     W.innerHTML=P+'<section class="step">'+head('풀이에서 뭐라고<br>불러드릴까요?','실명이 아니어도 괜찮아요.')+
-      '<div class="field"><label for="wnm">호칭</label><input type="text" id="wnm" maxlength="10" placeholder="예: 지은" value="'+esc(S.name)+'" autocomplete="nickname" enterkeyhint="next"></div>'+
+      '<div class="field"><label for="wnm">호칭</label><input type="text" id="wnm" maxlength="10" placeholder="예: 지은" value="'+esc(S.name)+'" autocomplete="off" enterkeyhint="next"></div>'+
       '<div class="field"><span class="lab">성별</span><div class="wseg" id="wg"><button type="button" data-v="F" aria-pressed="'+(S.gender==='F')+'">여성</button><button type="button" data-v="M" aria-pressed="'+(S.gender==='M')+'">남성</button></div><span class="hint">배우자를 뜻하는 글자(관성·재성)를 고를 때 써요.</span></div>'+
       '<button class="btn" type="button" id="wnx">다음</button></section>';
     var n=$id('wnm');
@@ -3909,7 +3939,7 @@ function render(){
   }
   else if(id==='birth'){
     W.innerHTML=P+'<section class="step">'+head((S.name?esc(S.name)+' 님은<br>':'')+'언제 태어났나요?','양력으로 입력해 주세요. 음력 생일이면 양력으로 바꿔서 넣어주세요.')+
-      '<div class="field"><label for="wbd">생년월일 (양력)</label><input type="text" id="wbd" inputmode="numeric" maxlength="10" placeholder="19960315" value="'+esc(S.birth)+'" autocomplete="bday" enterkeyhint="next"><span class="preview" id="wbdp">'+esc(vDate(S.birth)?'':pDate(S.birth))+'</span><span class="err" id="wbde" role="alert" hidden></span></div>'+
+      '<div class="field"><label for="wbd">생년월일 (양력)</label><input type="text" id="wbd" inputmode="numeric" maxlength="10" placeholder="19960315" value="'+esc(S.birth)+'" autocomplete="off" enterkeyhint="next"><span class="preview" id="wbdp">'+esc(vDate(S.birth)?'':pDate(S.birth))+'</span><span class="err" id="wbde" role="alert" hidden></span></div>'+
       '<button class="btn" type="button" id="wnx" '+(vDate(S.birth)?'disabled':'')+'>다음</button></section>';
     var bd=$id('wbd'),nx=$id('wnx');
     bindDate(bd,$id('wbdp'),$id('wbde'),function(ok){nx.disabled=!ok;if(ok)S.birth=bd.value;});
@@ -3938,7 +3968,7 @@ function render(){
     var p=S.partner,lab=PNAME[S.concern]||'상대';
     W.innerHTML=P+'<section class="step">'+head(esc(lab)+'의<br>생일을 알고 있나요?','알면 두 사람의 케미 지수와 공략법까지 같이 풀어드려요.')+
       '<div class="field" id="wrel"><span class="lab">어떻게 알게 된 사이예요?</span>'+optList(REL,p.rel,'two')+'</div>'+
-      '<div class="field"><label for="wpb">상대 생년월일 (양력)</label><input type="text" id="wpb" inputmode="numeric" maxlength="10" placeholder="19970820" value="'+esc(p.birth)+'"><span class="preview" id="wpbp">'+esc(vDate(p.birth)?'':pDate(p.birth))+'</span><span class="err" id="wpbe" role="alert" hidden></span></div>'+
+      '<div class="field"><label for="wpb">상대 생년월일 (양력)</label><input type="text" id="wpb" inputmode="numeric" autocomplete="off" maxlength="10" placeholder="19970820" value="'+esc(p.birth)+'"><span class="preview" id="wpbp">'+esc(vDate(p.birth)?'':pDate(p.birth))+'</span><span class="err" id="wpbe" role="alert" hidden></span></div>'+
       '<label class="chk"><input type="checkbox" id="wpt" '+(p.tunk?'checked':'')+'><span><b>상대 시간은 몰라요</b><br>시간을 몰라도 일간·일지 궁합은 볼 수 있어요.</span></label>'+
       '<div class="field" id="wptf" '+(p.tunk?'hidden':'')+'><label for="wptm">상대 태어난 시각</label><input type="time" id="wptm" value="'+esc(p.time)+'"></div>'+
       '<div class="actions"><button class="btn" type="button" id="wnx" '+(vDate(p.birth)?'disabled':'')+'>궁합까지 보기</button><button class="skip" type="button" id="wsk">상대 생일은 몰라요 · 건너뛰기</button></div></section>';
@@ -4000,7 +4030,7 @@ function finish(){
   if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit',{cancelable:true}));
   var er=$id('err');
   if(er&&!er.hidden){cur='confirm';render();var m=document.createElement('p');m.className='err';m.textContent=er.textContent;W.querySelector('.step').appendChild(m);return;}
-  cur='intro'; hist=[]; S.myHash=location.hash; save();
+  cur='intro'; hist=[]; S.myHash=''; save();
   showResult(true);
   if(S.wish){var q=$id('askq'),af=$id('askform');if(q&&af){q.value=S.wish;if(af.requestSubmit)af.requestSubmit();else af.dispatchEvent(new Event('submit',{cancelable:true}));}}
   setTimeout(function(){window.scrollTo(0,0);},30);
@@ -4025,7 +4055,11 @@ function addPartner(){if(!S.concern)S.concern='none';hist=['confirm'];cur='partn
 document.addEventListener('click',function(e){var t=e.target&&e.target.closest?e.target.closest('.addp'):null;if(t){e.preventDefault();addPartner();}});
 window.DOHWA_SHARED=function(){showResult(S.myHash===location.hash);};
 
-if(/^#r-/.test(location.hash)&&!RES.hidden) showResult(S.myHash===location.hash); else render();
+if(/^#r-/.test(location.hash)&&!RES.hidden){
+  showResult(false);
+  /* 공유 링크로 본 결과도 주소창에는 남기지 않아요(새로고침하면 초기 화면). */
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+}else render();
 })();
 </script>
 <script>
