@@ -634,6 +634,18 @@ html.rv-on .big.in-words .w { opacity: 1; transform: none; filter: none; }
 .dq-more { display: flex; flex-wrap: wrap; gap: 8px; }
 .dq-more .btn2 { flex: 1 1 220px; }
 @media (max-width: 420px) { .dq-rank { width: 84px; } .dq-rank b { font-size: 23px; } .dq-mline { font-size: 17.5px; } }
+
+/* ==== 크로스셀 · 흑자사주 ==== */
+.xcross { border: 1.5px solid var(--rule); border-radius: 18px; padding: 18px 16px; display: grid; gap: 8px; background: var(--surface); }
+.xcross .tag { color: var(--ink2); }
+.xcross h3 { font-family: var(--f-display); font-size: 17px; line-height: 1.5; }
+.xcross .pdesc { font-size: 13.5px; color: var(--ink2); line-height: 1.7; }
+.xcross .btn2 { margin-top: 4px; min-height: 48px; font-weight: 700; }
+.xstrip { display: flex; align-items: center; gap: 10px; margin: 0; padding: 14px 16px; border: 1.5px solid var(--rule); border-radius: 14px; background: var(--surface); text-decoration: none; color: var(--ink); }
+.xstrip b { font-family: var(--f-display); font-size: 14px; color: var(--accent-ink); white-space: nowrap; }
+.xstrip span { font-size: 12.5px; color: var(--ink2); flex: 1; line-height: 1.5; }
+.xstrip i { font-style: normal; font-size: 15px; color: var(--accent); }
+.xstrip:hover { border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -745,6 +757,7 @@ html.rv-on .big.in-words .w { opacity: 1; transform: none; filter: none; }
     <div class="rule"><span class="k">二</span><div><b>해석에는 근거를</b><span>어느 기둥, 어느 글자에서 나온 풀이인지 함께 보여드려요.</span></div></div>
     <div class="rule"><span class="k">三</span><div><b>단정하지 않기</b><span>연애사주는 흐름을 읽는 참고서예요. 마음의 결정은 당신의 몫으로 남겨요.</span></div></div>
   </section>
+  <a class="xstrip" href="https://heukja-saju.pages.dev/" target="_blank" rel="noopener noreferrer"><b>흑자사주</b><span>연애 말고, 돈·직장·2027 신년운세 무료 풀이</span><i>→</i></a>
   <footer class="foot">상호 쁘띠채리 · 대표 강민채<br>사업자등록번호 222-18-62824 · 통신판매업 신고: 간이과세자 신고 면제 (전자상거래법 제12조, 공정위 고시)<br>고객센터 m.chaerry@kakao.com
     <nav class="legal" aria-label="약관 및 정책"><a href="terms.html">이용약관(환불규정)</a><a href="privacy.html">개인정보처리방침</a></nav></footer>
 </div>
@@ -3066,7 +3079,9 @@ var LOVE = (function () {
       '<p class="pdesc">상대방 생년월일시까지 함께 넣고 두 사람의 궁합을 본 뒤, 2027년 흐름까지 심화해서 PDF 리포트로 이메일 발송해 드려요. 오락·참고용이에요.</p>' +
       '<ul class="pspec"><li>두 사람의 끌림과 갈등 패턴, 오래 가려면 맞춰야 할 점</li><li>2027년 월별 연애 흐름과 만남·다툼이 몰리는 달</li><li>두 사람 기준으로 본 도화가 들어오는 달</li><li>지금 고민에 맞춘 1:1 심화 PDF</li><li>상대방 출생 시간을 모르면 시간을 뺀 정보로 제작</li><li>결제 확인 후 24시간 이내 이메일 발송</li></ul>' +
       '<p class="pnote">결제는 네이버 스마트스토어에서 진행돼요. 디지털 콘텐츠라 발송 후에는 환불이 어려워요.</p>' + storeBtn('prod-duo2027', 'btn', '29,900원 결제하고 받기') + '</div>' +
-      '</div></section>';
+      '</div>' +
+      '<div class="xcross"><span class="tag">흑자사주</span><h3>연애 말고, 돈과 직장은?</h3><p class="pdesc">재물운·직장운·2027 신년 흐름은 돈·직장 사주 〈흑자사주〉에서 무료로 먼저 볼 수 있어요. 리포트는 5,900원부터예요.</p><a class="btn2" href="https://heukja-saju.pages.dev/" target="_blank" rel="noopener noreferrer">흑자사주 무료 풀이 보기 →</a></div>' +
+      '</section>';
   }
 
   var unlocked = {};
